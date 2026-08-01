@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peta Relasi</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar">
+    <div class="brand"><strong>Peta Relasi</strong> <span class="full">— jaring kedekatan</span></div>
+    <div class="search-wrap">
+      <input type="text" id="search" placeholder="Cari orang..." autocomplete="off">
+      <div class="search-results" id="searchResults"></div>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn btn-primary" id="btnAddPerson">+ Orang baru</button>
+  </div>
+
+  <div class="canvas-wrap">
+    <div id="graph"></div>
+
+    <div class="empty-state" id="emptyState">
+      <h1>Belum ada siapa-siapa di sini</h1>
+      <p>Mulai dengan menambahkan satu orang. Nanti dari situ kamu bisa hubungkan siapa dekat dengan siapa, dan catat tiap kali mereka berinteraksi.</p>
+    </div>
+
+    <div class="hint">klik titik → lihat & hubungkan orang &nbsp;·&nbsp; klik garis → catat interaksi &nbsp;·&nbsp; drag titik untuk atur posisi</div>
+  </div>
+
+  <!-- Panel: detail orang -->
+  <div class="panel" id="personPanel">
+    <button class="panel-close" data-close>&times;</button>
+    <div class="panel-eyebrow">Orang</div>
+    <h2 id="pName">-</h2>
+    <div class="panel-sub" id="pMeta">-</div>
+
+    <div class="field">
+      <label>Nama</label>
+      <input type="text" id="pNameInput">
+    </div>
+    <div class="field">
+      <label>Catatan</label>
+      <textarea id="pNotesInput" rows="2" placeholder="misal: teman kuliah, satu tim kerja, dll"></textarea>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="pSave">Simpan</button>
+      <button class="btn btn-danger" id="pDelete">Hapus orang</button>
+    </div>
+
+    <hr class="div">
+    <div class="section-title">Dekat dengan</div>
+    <div class="rel-list" id="relList"></div>
+
+    <div class="field" style="margin-top:14px;">
+      <label>Tambah orang dekat</label>
+      <select id="addRelSelect">
+        <option value="">— pilih orang yang sudah ada —</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>atau ketik nama baru</label>
+      <input type="text" id="addRelNewName" placeholder="nama orang baru">
+    </div>
+    <div class="field">
+      <label>Tingkat kedekatan</label>
+      <div class="slider-row">
+        <input type="range" id="addRelCloseness" min="1" max="5" value="3">
+        <div class="slider-val" id="addRelClosenessVal">3</div>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="pAddRel" style="width:100%;">Hubungkan</button>
+  </div>
+
+  <!-- Panel: detail relasi -->
+  <div class="panel" id="relPanel">
+    <button class="panel-close" data-close>&times;</button>
+    <div class="panel-eyebrow">Relasi</div>
+    <h2 id="rTitle">-</h2>
+    <div class="panel-sub" id="rMeta">-</div>
+
+    <div class="field">
+      <label>Tingkat kedekatan</label>
+      <div class="slider-row">
+        <input type="range" id="rCloseness" min="1" max="5" value="3">
+        <div class="slider-val" id="rClosenessVal">3</div>
+      </div>
+    </div>
+    <button class="btn btn-danger" id="rDelete" style="width:100%;">Putus relasi ini</button>
+
+    <hr class="div">
+    <div class="section-title">Catat interaksi baru</div>
+    <div class="field">
+      <textarea id="rInteractionNote" rows="2" placeholder="misal: ngobrol tadi malam, ketemu di acara..."></textarea>
+    </div>
+    <button class="btn btn-primary" id="rAddInteraction" style="width:100%;">+ Catat interaksi</button>
+
+    <hr class="div">
+    <div class="section-title">Riwayat interaksi</div>
+    <div class="interaction-list" id="interactionList"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
